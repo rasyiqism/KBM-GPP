@@ -487,8 +487,8 @@ export function App() {
           />
         ) : (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-stone-200 lg:border-b lg:border-stone-200 lg:bg-white items-stretch">
-              <div className="hidden lg:block lg:col-span-3 p-5 bg-stone-50/50">
+            <div className="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)_300px] xl:grid-cols-[350px_minmax(0,1fr)_350px] lg:divide-x lg:divide-stone-200 lg:border-b lg:border-stone-200 lg:bg-white items-stretch">
+              <div className="hidden lg:block p-5 bg-stone-50/50">
                 <FieldControls
                   activeField={activeField}
                   field={activeTemplate[activeField]}
@@ -498,7 +498,7 @@ export function App() {
               </div>
 
               <div
-                className="lg:col-span-5 flex flex-col items-center lg:p-5 bg-white"
+                className="flex flex-col items-center lg:p-5 bg-white min-w-0"
                 onDragOver={(e) => {
                   e.preventDefault();
                   setIsDraggingFile(true);
@@ -555,7 +555,7 @@ export function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 border-t border-stone-200 lg:border-t-0 bg-stone-50/60 p-3.5 sm:p-5">
+              <div className="border-t border-stone-200 lg:border-t-0 bg-stone-50/60 p-3.5 sm:p-5">
                 <ResellerPanel
                   resellers={resellers}
                   activeResellerId={activeResellerIdState}
