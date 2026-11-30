@@ -368,6 +368,8 @@ export function App() {
           await saveTemplate(activeTemplate);
           notify('Template tersimpan.');
         }}
+        onCopyPoster={() => handleCopyOne(previewTarget)}
+        onDownloadPoster={() => handleDownloadOne(previewTarget)}
       />
 
       <MobileDrawer
@@ -487,8 +489,8 @@ export function App() {
           />
         ) : (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)_300px] xl:grid-cols-[350px_minmax(0,1fr)_350px] lg:divide-x lg:divide-stone-200 lg:border-b lg:border-stone-200 lg:bg-white items-stretch">
-              <div className="hidden lg:block p-5 bg-stone-50/50">
+            <div className="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)_300px] xl:grid-cols-[350px_minmax(0,1fr)_350px] lg:divide-x lg:divide-stone-200 lg:border-b lg:border-stone-200 lg:bg-white items-start">
+              <div className="hidden lg:block p-5 bg-stone-50/50 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto">
                 <FieldControls
                   activeField={activeField}
                   field={activeTemplate[activeField]}
@@ -498,7 +500,7 @@ export function App() {
               </div>
 
               <div
-                className="flex flex-col items-center lg:p-5 bg-white min-w-0"
+                className="flex flex-col items-center bg-white min-w-0"
                 onDragOver={(e) => {
                   e.preventDefault();
                   setIsDraggingFile(true);
@@ -506,7 +508,7 @@ export function App() {
                 onDragLeave={() => setIsDraggingFile(false)}
                 onDrop={handleDrop}
               >
-                <div className="w-full flex items-center justify-between gap-2 border-b border-stone-200 bg-white px-3.5 py-2 lg:mb-3 lg:rounded-xl lg:border">
+                <div className="w-full flex items-center justify-between gap-2 border-b border-stone-200 bg-white px-3.5 py-2">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="text-xs font-semibold text-stone-600 shrink-0">Pratinjau:</span>
                     <span className="truncate text-xs font-bold text-stone-900">
@@ -534,28 +536,9 @@ export function App() {
                   onSelectField={setActiveField}
                   onUpdateFieldPos={handleUpdateFieldPos}
                 />
-
-                <div className="mt-4 hidden lg:flex items-center justify-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleCopyOne(previewTarget)}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 active:scale-[0.98]"
-                  >
-                    <AppIcon name="copy" className="h-4 w-4 text-stone-700" />
-                    Salin
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDownloadOne(previewTarget)}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 active:scale-[0.98]"
-                  >
-                    <AppIcon name="download" className="h-4 w-4" />
-                    Unduh
-                  </button>
-                </div>
               </div>
 
-              <div className="border-t border-stone-200 lg:border-t-0 bg-stone-50/60 p-3.5 sm:p-5">
+              <div className="border-t border-stone-200 lg:border-t-0 bg-stone-50/60 p-3.5 sm:p-5 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto">
                 <ResellerPanel
                   resellers={resellers}
                   activeResellerId={activeResellerIdState}

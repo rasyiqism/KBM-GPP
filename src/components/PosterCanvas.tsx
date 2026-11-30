@@ -195,7 +195,7 @@ export function PosterCanvas({
     <div className="flex flex-col items-center justify-center w-full">
       <div
         ref={containerRef}
-        className="relative w-full sm:w-auto sm:h-[54vh] lg:h-[68vh] max-w-full overflow-hidden rounded-none border-0 bg-white sm:rounded-xl sm:border sm:border-stone-200 sm:shadow-md"
+        className="relative w-full overflow-hidden rounded-none border-0 bg-white"
         style={{
           aspectRatio: `${template.width} / ${template.height}`,
         }}
