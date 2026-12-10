@@ -1,4 +1,4 @@
-# PosterKontak
+# KBM-GPP (Ganerate Poster Promosi)
 
 Aplikasi untuk memasang nama dan nomor HP/WhatsApp reseller atau marketing ke poster/pamflet kosong, tanpa perlu bolak-balik ekspor desain.
 
@@ -36,11 +36,12 @@ npx tauri dev
 npx tauri build
 ```
 
-## Rilis Otomatis (APK & Windows EXE)
+## Rilis Otomatis (APK, Windows EXE & ZIP)
 Setiap tag `v*` yang di-push ke GitHub (contoh: `git tag v1.0.0 && git push origin v1.0.0`) akan memicu workflow `.github/workflows/release.yml` untuk membangun:
-- `PosterKontak-<versi>-android.apk`
-- `PosterKontak-<versi>-windows-setup.exe`
-- `PosterKontak-<versi>-windows-portable.exe`
+- `KBM-GPP-Ganerate-Poster-Promosi-<versi>-android.apk`
+- `KBM-GPP-Ganerate-Poster-Promosi-<versi>-windows-setup.exe`
+- `KBM-GPP-Ganerate-Poster-Promosi-<versi>-windows-portable.exe`
+- `KBM-GPP-Ganerate-Poster-Promosi-<versi>-all.zip` (berisi seluruh file rilis di atas)
 
 Jika ingin memakai keystore rilis Android sendiri, tambahkan repository secrets berikut di GitHub:
 - `ANDROID_KEYSTORE_BASE64`

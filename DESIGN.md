@@ -1,7 +1,7 @@
-# PosterKontak — Design Direction
+# KBM-GPP (Ganerate Poster Promosi) — Design Direction
 
 ## Identity & Character
-- **Product**: PosterKontak, a fast utility for resellers and marketing teams to stamp names and WhatsApp numbers onto blank poster templates.
+- **Product**: KBM-GPP (Ganerate Poster Promosi), a fast utility for resellers and marketing teams to stamp names and WhatsApp numbers onto blank poster templates.
 - **Tone**: Warm Editorial Print Studio — calm, practical, zero clutter.
 - **Dials**: `ENERGY 2` / `RHYTHM 2` / `MOTION 1` (tactile, purposeful, no decorative bloat).
 

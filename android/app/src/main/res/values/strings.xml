@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">PosterKontak</string>
-    <string name="title_activity_main">PosterKontak</string>
+    <string name="app_name">KBM-GPP (Ganerate Poster Promosi)</string>
+    <string name="title_activity_main">KBM-GPP (Ganerate Poster Promosi)</string>
     <string name="package_name">com.rasyiqism.posterkontak</string>
     <string name="custom_url_scheme">com.rasyiqism.posterkontak</string>
 </resources>

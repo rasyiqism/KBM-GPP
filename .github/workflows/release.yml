@@ -1,4 +1,4 @@
-name: Release APK & Windows EXE
+name: Release KBM-GPP (APK, Windows EXE & ZIP)
 
 on:
   push:
@@ -73,10 +73,10 @@ jobs:
             echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/release.keystore
             export ANDROID_KEYSTORE_PATH="$(pwd)/android/release.keystore"
             (cd android && ./gradlew assembleRelease --no-daemon)
-            cp android/app/build/outputs/apk/release/app-release.apk "release-artifacts/PosterKontak-${APP_VERSION_NAME}-android.apk"
+            cp android/app/build/outputs/apk/release/app-release.apk "release-artifacts/KBM-GPP-Ganerate-Poster-Promosi-${APP_VERSION_NAME}-android.apk"
           else
             (cd android && ./gradlew assembleDebug --no-daemon)
-            cp android/app/build/outputs/apk/debug/app-debug.apk "release-artifacts/PosterKontak-${APP_VERSION_NAME}-android.apk"
+            cp android/app/build/outputs/apk/debug/app-debug.apk "release-artifacts/KBM-GPP-Ganerate-Poster-Promosi-${APP_VERSION_NAME}-android.apk"
           fi
 
       - uses: actions/upload-artifact@v4
@@ -127,8 +127,8 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path release-artifacts | Out-Null
           $ver = "${{ steps.meta.outputs.version }}"
-          Copy-Item "src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe" "release-artifacts/PosterKontak-$ver-windows-setup.exe"
-          Copy-Item "src-tauri/target/x86_64-pc-windows-msvc/release/poster-kontak.exe" "release-artifacts/PosterKontak-$ver-windows-portable.exe"
+          Copy-Item "src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe" "release-artifacts/KBM-GPP-Ganerate-Poster-Promosi-$ver-windows-setup.exe"
+          Copy-Item "src-tauri/target/x86_64-pc-windows-msvc/release/poster-kontak.exe" "release-artifacts/KBM-GPP-Ganerate-Poster-Promosi-$ver-windows-portable.exe"
 
       - name: Sign Windows EXE (Authenticode)
         shell: pwsh
@@ -160,12 +160,16 @@ jobs:
     needs: [build-android, build-windows]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: actions/download-artifact@v4
         with:
           path: dist-release
           merge-multiple: true
 
-      - name: Resolve release tag
+      - name: Resolve release tag, build ZIP bundle & generate release notes
         id: meta
         shell: bash
         run: |
@@ -176,11 +180,73 @@ jobs:
           if [[ "$RAW_TAG" != v* ]]; then
             RAW_TAG="v1.0.0"
           fi
+          VERSION="${RAW_TAG#v}"
           echo "tag=$RAW_TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+          (
+            cd dist-release
+            zip -9 "KBM-GPP-Ganerate-Poster-Promosi-${VERSION}-all.zip" \
+              "KBM-GPP-Ganerate-Poster-Promosi-${VERSION}-android.apk" \
+              "KBM-GPP-Ganerate-Poster-Promosi-${VERSION}-windows-setup.exe" \
+              "KBM-GPP-Ganerate-Poster-Promosi-${VERSION}-windows-portable.exe"
+          )
+
+          PREV_TAG="$(git tag --merged HEAD --list 'v*' --sort=-v:refname | grep -Fxv "$RAW_TAG" | head -n 1 || true)"
+          if [ -n "$PREV_TAG" ] && git rev-parse "$PREV_TAG" >/dev/null 2>&1; then
+            COMMITS="$(git log "${PREV_TAG}..HEAD" --pretty=format:'- %s (`%h`)' --no-merges || true)"
+          else
+            COMMITS=""
+          fi
+
+          if [ -z "$COMMITS" ]; then
+            COMMITS="$(git log -n 10 --pretty=format:'- %s (`%h`)' --no-merges || true)"
+          fi
+          if [ -z "$COMMITS" ]; then
+            COMMITS="- Rilis versi ${RAW_TAG}"
+          fi
+
+          NOTES_FILE="${RUNNER_TEMP}/release-notes.md"
+          {
+            echo "## Apa itu KBM-GPP (Ganerate Poster Promosi)?"
+            echo ""
+            echo "**KBM-GPP (Ganerate Poster Promosi)** adalah aplikasi untuk memasang **Nama** dan **Nomor HP/WhatsApp** reseller atau marketing ke poster/pamflet promosi kosong secara otomatis, tanpa perlu edit desain berulang kali."
+            echo ""
+            echo "- Unggah template poster kosong (PNG, JPG, WebP) atau gunakan poster contoh bawaan."
+            echo "- Geser posisi **Nama** dan **No. HP** langsung di atas poster serta atur font, ukuran, warna, latar, dan bayangan."
+            echo "- Tambah atau impor banyak kontak sekaligus, lalu ekspor satuan (PNG/JPG), bagikan, atau ekspor massal dalam format ZIP."
+            echo ""
+            echo "## Cara Download"
+            echo ""
+            echo "Pilih file sesuai perangkat pada bagian **Assets** di bawah:"
+            echo ""
+            echo "| Platform | File | Keterangan |"
+            echo "| --- | --- | --- |"
+            echo "| **Android** | \`KBM-GPP-Ganerate-Poster-Promosi-${VERSION}-android.apk\` | Aplikasi Android (APK) |"
+            echo "| **Windows (Setup)** | \`KBM-GPP-Ganerate-Poster-Promosi-${VERSION}-windows-setup.exe\` | Installer resmi Windows |"
+            echo "| **Windows (Portable)** | \`KBM-GPP-Ganerate-Poster-Promosi-${VERSION}-windows-portable.exe\` | Langsung jalan tanpa instalasi |"
+            echo "| **Semua File (ZIP)** | \`KBM-GPP-Ganerate-Poster-Promosi-${VERSION}-all.zip\` | Arsip ZIP berisi seluruh file rilis (Android APK + Windows Setup + Windows Portable) |"
+            echo ""
+            echo "**Panduan singkat pemasangan:**"
+            echo "- **Android:** Unduh file \`.apk\`, buka dari file manager, dan izinkan pemasangan dari sumber tidak dikenal jika diminta."
+            echo "- **Windows:** Gunakan **Setup** untuk instalasi penuh atau **Portable** untuk langsung dijalankan. Jika muncul SmartScreen, klik **More info** lalu **Run anyway**."
+            echo "- **Semua File (ZIP):** Unduh file \`-all.zip\`, ekstrak arsipnya, lalu jalankan file sesuai perangkat yang digunakan."
+            echo ""
+            echo "## Changelog"
+            echo ""
+            echo "Perubahan terbaru pada rilis **${RAW_TAG}**:"
+            echo ""
+            echo "$COMMITS"
+            if [ -n "$PREV_TAG" ]; then
+              echo ""
+              echo "**Perbandingan penuh:** https://github.com/${{ github.repository }}/compare/${PREV_TAG}...${RAW_TAG}"
+            fi
+          } > "$NOTES_FILE"
+          echo "notes_path=$NOTES_FILE" >> "$GITHUB_OUTPUT"
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: PosterKontak ${{ steps.meta.outputs.tag }}
-          generate_release_notes: true
+          name: KBM-GPP (Ganerate Poster Promosi) ${{ steps.meta.outputs.tag }}
+          body_path: ${{ steps.meta.outputs.notes_path }}
           files: dist-release/*

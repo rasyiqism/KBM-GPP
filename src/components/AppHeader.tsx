@@ -52,7 +52,7 @@ export function AppHeader({
             <AppIcon name="layers" className="h-4 w-4" />
           </div>
           <h1 className="truncate text-sm sm:text-base font-extrabold tracking-tight text-stone-900">
-            PosterKontak
+            KBM-GPP (Ganerate Poster Promosi)
           </h1>
         </div>
 
